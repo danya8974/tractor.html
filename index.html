@@ -32,7 +32,7 @@
   .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
   .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:.3px}
   .logo-dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
-  nav ul{display:flex;gap:24px;list-style:none;font-size:.92rem}
+  nav ul{display:flex;gap:20px;list-style:none;font-size:.9rem}
   nav a{color:var(--muted);transition:.2s}
   nav a:hover{color:var(--accent-soft)}
 
@@ -85,7 +85,6 @@
   }
   .card:hover{border-color:var(--accent);transform:translateY(-3px)}
 
-  /* Стиль для фото (игроки и тренеры) */
   .player-img, .coach-img {
     width: 100px; height: 100px;
     border-radius: 50%; object-fit: cover;
@@ -100,13 +99,9 @@
   .card h3{font-size:1.05rem;margin-bottom:3px;font-weight:600}
   .card .role{color:var(--accent-soft);font-size:.82rem;font-weight:500;margin-bottom:12px}
   .card .stat{color:var(--muted);font-size:.84rem;line-height:1.7}
+  .coach-card { text-align: center; }
 
-  /* Выравнивание карточек тренеров (можно оставить по центру или слева, 
-     я сделал по центру, чтобы фото смотрелось аккуратно) */
-  .coach-card { 
-    text-align: center; 
-  }
-
+  .table-wrap { overflow-x: auto; }
   table{
     width:100%;border-collapse:collapse;background:var(--card);
     border-radius:10px;overflow:hidden;font-size:.92rem;
@@ -115,12 +110,36 @@
   th{
     background:#131a22;color:var(--muted);font-size:.76rem;
     text-transform:uppercase;letter-spacing:.6px;font-weight:600;
+    white-space: nowrap;
   }
   tr:last-child td{border-bottom:none}
   tbody tr:hover{background:#131a22}
   td.center,th.center{text-align:center}
   .win{color:#5fd39a;font-weight:600}
   .lose{color:#e27a7a;font-weight:600}
+
+  .schedule-list { display:flex; flex-direction:column; gap:12px; }
+  .match-card {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .match-teams { font-weight: 600; font-size: 1.05rem; }
+  .match-date { color: var(--muted); font-size: 0.9rem; }
+  .match-status { 
+    font-size: 0.8rem; padding: 3px 10px; border-radius: 20px; 
+    background: var(--bg); border: 1px solid var(--line); color: var(--accent);
+  }
+
+  .news-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .news-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 24px; transition: .2s;
+  }
+  .news-card:hover { border-color: var(--accent); }
+  .news-date { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 600; }
+  .news-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+  .news-card p { color: var(--muted); font-size: 0.9rem; }
 
   .trophy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
   .trophy{
@@ -142,6 +161,7 @@
     nav ul{display:none}
     section{padding:48px 0}
     .hero{padding:70px 0 56px}
+    .match-card { flex-direction: column; align-items: flex-start; gap: 10px; }
   }
 </style>
 </head>
@@ -154,9 +174,10 @@
       <li><a href="#about">О клубе</a></li>
       <li><a href="#team-photo">Команда</a></li>
       <li><a href="#players">Игроки</a></li>
-      <li><a href="#coaches">Тренеры</a></li>
+      <li><a href="#schedule">Расписание</a></li>
+      <li><a href="#stats">Статистика</a></li>
       <li><a href="#table">Таблица</a></li>
-      <li><a href="#trophies">Достижения</a></li>
+      <li><a href="#news">Новости</a></li>
     </ul></nav>
   </div>
 </header>
@@ -210,146 +231,447 @@
     <p class="section-sub">Лидеры команды по статистике сезона 2026/27</p>
     <div class="cards">
       
-      <!-- Игрок 1: Григорий Дронов -->
       <div class="card">
         <img class="player-img" src="https://hctraktor.org/upload/resize_cache/iblock/c62/626_1000_1/dvhvk4su69q7ro14kd9yzu27s0n0b0zf.png" alt="Григорий Дронов">
         <span class="num">#2</span>
         <h3>Григорий Дронов</h3>
         <div class="role">Защитник</div>
-        <div class="stat">27 матчей · 5 голов · 15 передач<br>20 очков</div>
+        <div class="stat">33 матча · 7 голов · 19 передач<br>26 очков</div>
       </div>
 
-      <!-- Игрок 2: Натан Легаре -->
       <div class="card">
         <img class="player-img" src="https://hctraktor.org/upload/resize_cache/iblock/bfa/626_1000_1/m4h76niv1v9fqy43awlltyh6ii3ua1ac.png" alt="Натан Легаре">
         <span class="num">#13</span>
         <h3>Натан Легаре</h3>
         <div class="role">Нападающий</div>
-        <div class="stat">27 матчей · 12 голов · 7 передач<br>19 очков</div>
+        <div class="stat">31 матч · 15 голов · 9 передач<br>24 очка</div>
       </div>
 
-      <!-- Игрок 3: Михаил Григоренко -->
       <div class="card">
         <img class="player-img" src="https://hctraktor.org/upload/resize_cache/iblock/751/626_1000_1/2kpndkh5d5q24kuq8wkyew5c0qg2fijq.png" alt="Михаил Григоренко">
         <span class="num">#94</span>
         <h3>Михаил Григоренко</h3>
         <div class="role">Нападающий</div>
-        <div class="stat">26 матчей · 7 голов · 8 передач<br>15 очков</div>
+        <div class="stat">32 матча · 10 голов · 12 передач<br>22 очка</div>
       </div>
 
-      <!-- Игрок 4: Андрей Светлаков -->
       <div class="card">
         <img class="player-img" src="https://hctraktor.org/upload/resize_cache/iblock/ed9/626_1000_1/9o8eo01ric5ah2f8y6vcdl3hi32xs07f.png" alt="Андрей Светлаков">
         <span class="num">#87</span>
         <h3>Андрей Светлаков</h3>
         <div class="role">Нападающий</div>
-        <div class="stat">27 матчей · 5 голов · 10 передач<br>15 очков</div>
+        <div class="stat">33 матча · 5 голов · 14 передач<br>19 очков</div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ТРЕНЕРЫ -->
+<!-- РАСПИСАНИЕ МАТЧЕЙ -->
+<section id="schedule">
+  <div class="container">
+    <h2 class="section-title">Расписание <span>матчей</span></h2>
+    <p class="section-sub">Ближайшие игры команды</p>
+    <div class="schedule-list">
+      <div class="match-card">
+        <div>
+          <div class="match-teams">«Барыс» — «Трактор»</div>
+          <div class="match-date">17 декабря 2026</div>
+        </div>
+        <div class="match-status">Предстоящий</div>
+      </div>
+      <div class="match-card">
+        <div>
+          <div class="match-teams">«Трактор» — «Металлург»</div>
+          <div class="match-date">23 декабря 2026</div>
+        </div>
+        <div class="match-status">Предстоящий</div>
+      </div>
+      <div class="match-card">
+        <div>
+          <div class="match-teams">«Трактор» — «Нефтехимик»</div>
+          <div class="match-date">27 декабря 2026</div>
+        </div>
+        <div class="match-status">Предстоящий</div>
+      </div>
+      <div class="match-card">
+        <div>
+          <div class="match-teams">«Трактор» — «Локомотив»</div>
+          <div class="match-date">14 сентября 2026 (прошёл)</div>
+        </div>
+        <div class="match-status" style="color: var(--muted);">1:4</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- СТАТИСТИКА ИГРОКОВ -->
+<section id="stats">
+  <div class="container">
+    <h2 class="section-title">Статистика <span>игроков</span></h2>
+    <p class="section-sub">Полный состав команды в сезоне 2026/27 (регулярный чемпионат)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Игрок</th>
+            <th class="center">Амплуа</th>
+            <th class="center">И</th>
+            <th class="center">Г</th>
+            <th class="center">П</th>
+            <th class="center">О</th>
+            <th class="center">+/-</th>
+            <th class="center">Штр</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Григорий Дронов</b></td>
+            <td class="center">Защ</td>
+            <td class="center">33</td>
+            <td class="center">7</td>
+            <td class="center">19</td>
+            <td class="center win">26</td>
+            <td class="center">-9</td>
+            <td class="center">12</td>
+          </tr>
+          <tr>
+            <td><b>Натан Легаре</b></td>
+            <td class="center">Нап</td>
+            <td class="center">31</td>
+            <td class="center">15</td>
+            <td class="center">9</td>
+            <td class="center win">24</td>
+            <td class="center">+4</td>
+            <td class="center">30</td>
+          </tr>
+          <tr>
+            <td><b>Михаил Григоренко</b></td>
+            <td class="center">Нап</td>
+            <td class="center">32</td>
+            <td class="center">10</td>
+            <td class="center">12</td>
+            <td class="center win">22</td>
+            <td class="center">-13</td>
+            <td class="center">4</td>
+          </tr>
+          <tr>
+            <td><b>Андрей Светлаков</b></td>
+            <td class="center">Нап</td>
+            <td class="center">33</td>
+            <td class="center">5</td>
+            <td class="center">14</td>
+            <td class="center win">19</td>
+            <td class="center">0</td>
+            <td class="center">18</td>
+          </tr>
+          <tr>
+            <td><b>Артемий Низамеев</b></td>
+            <td class="center">Нап</td>
+            <td class="center">31</td>
+            <td class="center">7</td>
+            <td class="center">10</td>
+            <td class="center win">17</td>
+            <td class="center">-5</td>
+            <td class="center">4</td>
+          </tr>
+          <tr>
+            <td><b>Андрей Чивилёв</b></td>
+            <td class="center">Нап</td>
+            <td class="center">32</td>
+            <td class="center">5</td>
+            <td class="center">11</td>
+            <td class="center win">16</td>
+            <td class="center">-9</td>
+            <td class="center">12</td>
+          </tr>
+          <tr>
+            <td><b>Михаил Рольгизер</b></td>
+            <td class="center">Нап</td>
+            <td class="center">32</td>
+            <td class="center">8</td>
+            <td class="center">7</td>
+            <td class="center win">15</td>
+            <td class="center">+16</td>
+            <td class="center">4</td>
+          </tr>
+          <tr>
+            <td><b>Иван Выдренков</b></td>
+            <td class="center">Защ</td>
+            <td class="center">32</td>
+            <td class="center">3</td>
+            <td class="center">9</td>
+            <td class="center win">12</td>
+            <td class="center">0</td>
+            <td class="center">20</td>
+          </tr>
+          <tr>
+            <td><b>Никита Сошников</b></td>
+            <td class="center">Нап</td>
+            <td class="center">28</td>
+            <td class="center">4</td>
+            <td class="center">7</td>
+            <td class="center win">11</td>
+            <td class="center">-1</td>
+            <td class="center">10</td>
+          </tr>
+          <tr>
+            <td><b>Владислав Валенцов</b></td>
+            <td class="center">Защ</td>
+            <td class="center">31</td>
+            <td class="center">1</td>
+            <td class="center">8</td>
+            <td class="center win">9</td>
+            <td class="center">+3</td>
+            <td class="center">14</td>
+          </tr>
+          <tr>
+            <td><b>Александр Рыков</b></td>
+            <td class="center">Нап</td>
+            <td class="center">19</td>
+            <td class="center">2</td>
+            <td class="center">4</td>
+            <td class="center win">6</td>
+            <td class="center">+2</td>
+            <td class="center">6</td>
+          </tr>
+          <tr>
+            <td><b>Максим Джиошвили</b></td>
+            <td class="center">Нап</td>
+            <td class="center">32</td>
+            <td class="center">3</td>
+            <td class="center">2</td>
+            <td class="center win">5</td>
+            <td class="center">-4</td>
+            <td class="center">10</td>
+          </tr>
+          <tr>
+            <td><b>Сергей Телегин</b></td>
+            <td class="center">Защ</td>
+            <td class="center">20</td>
+            <td class="center">1</td>
+            <td class="center">4</td>
+            <td class="center win">5</td>
+            <td class="center">0</td>
+            <td class="center">6</td>
+          </tr>
+          <tr>
+            <td><b>Ярослав Федосеев</b></td>
+            <td class="center">Защ</td>
+            <td class="center">22</td>
+            <td class="center">1</td>
+            <td class="center">3</td>
+            <td class="center win">4</td>
+            <td class="center">-6</td>
+            <td class="center">8</td>
+          </tr>
+          <tr>
+            <td><b>Андрей Матюшин</b></td>
+            <td class="center">Нап</td>
+            <td class="center">13</td>
+            <td class="center">3</td>
+            <td class="center">0</td>
+            <td class="center win">3</td>
+            <td class="center">0</td>
+            <td class="center">0</td>
+          </tr>
+          <tr>
+            <td><b>Владислав Юсупов</b></td>
+            <td class="center">Защ</td>
+            <td class="center">14</td>
+            <td class="center">1</td>
+            <td class="center">2</td>
+            <td class="center win">3</td>
+            <td class="center">+4</td>
+            <td class="center">0</td>
+          </tr>
+          <tr>
+            <td><b>Алексей Рыкманов</b></td>
+            <td class="center">Нап</td>
+            <td class="center">26</td>
+            <td class="center">2</td>
+            <td class="center">0</td>
+            <td class="center win">2</td>
+            <td class="center">-5</td>
+            <td class="center">10</td>
+          </tr>
+          <tr>
+            <td><b>Андрей Прибыльский</b></td>
+            <td class="center">Защ</td>
+            <td class="center">26</td>
+            <td class="center">0</td>
+            <td class="center">2</td>
+            <td class="center win">2</td>
+            <td class="center">+12</td>
+            <td class="center">8</td>
+          </tr>
+          <tr>
+            <td><b>Степан Горбунов</b></td>
+            <td class="center">Нап</td>
+            <td class="center">18</td>
+            <td class="center">1</td>
+            <td class="center">0</td>
+            <td class="center win">1</td>
+            <td class="center">-11</td>
+            <td class="center">4</td>
+          </tr>
+          <tr>
+            <td><b>Алексей Савельев</b></td>
+            <td class="center">Защ</td>
+            <td class="center">30</td>
+            <td class="center">1</td>
+            <td class="center">0</td>
+            <td class="center win">1</td>
+            <td class="center">-2</td>
+            <td class="center">19</td>
+          </tr>
+          <tr>
+            <td><b>Артём Удот</b></td>
+            <td class="center">Нап</td>
+            <td class="center">9</td>
+            <td class="center">0</td>
+            <td class="center">1</td>
+            <td class="center win">1</td>
+            <td class="center">-1</td>
+            <td class="center">0</td>
+          </tr>
+          <tr>
+            <td><b>Марк Родионов</b></td>
+            <td class="center">Защ</td>
+            <td class="center">13</td>
+            <td class="center">0</td>
+            <td class="center">0</td>
+            <td class="center win">0</td>
+            <td class="center">-2</td>
+            <td class="center">2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ТРЕНЕРСКИЙ СОСТАВ -->
 <section id="coaches">
   <div class="container">
     <h2 class="section-title">Тренерский <span>состав</span></h2>
     <p class="section-sub">Штаб команды на сезон 2026/27</p>
     <div class="cards">
       
-      <!-- Тренер 1: Скотт Гордон -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/f02/220_440_1/7e2sbfvy2nsfb6x10o3bh7drr45zl09a.png" alt="Скотт Гордон">
         <span class="num">ГТ</span>
         <h3>Скотт Гордон</h3>
         <div class="role">Главный тренер</div>
-        <div class="stat">Возглавил «Трактор» в мае 2026 года</div>
       </div>
 
-      <!-- Тренер 2: Брэндон Деннис -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/7fb/220_440_1/fqw6tvgkcwocdgtwdyynt643s7yr4yik.png" alt="Брэндон Деннис">
         <span class="num">АСС</span>
         <h3>Брэндон Деннис</h3>
-        <div class="role">Ассистент главного тренера</div>
-        <div class="stat">Экс-скаут «Питтсбург Пингвинз»</div>
+        <div class="role">Ассистент</div>
       </div>
 
-      <!-- Тренер 3: Дмитрий Черных -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/440/220_440_1/u39qjgxyx773fc2mb63z2lhou4sll570.png" alt="Дмитрий Черных">
         <span class="num">АСС</span>
         <h3>Дмитрий Черных</h3>
-        <div class="role">Ассистент главного тренера</div>
-        <div class="stat">Продолжает работу в штабе</div>
+        <div class="role">Ассистент</div>
       </div>
 
-      <!-- Тренер 4: Дмитрий Костромитин -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/7b2/220_440_1/5nw3u3xniwuf31q4018boo2hdsm8xmuc.png" alt="Дмитрий Костромитин">
         <span class="num">АСС</span>
         <h3>Дмитрий Костромитин</h3>
-        <div class="role">Ассистент главного тренера</div>
-        <div class="stat">Продолжает работу в штабе</div>
+        <div class="role">Ассистент</div>
       </div>
 
-      <!-- Тренер 5: Петер Шкрабел -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/ba8/220_440_1/2nh5ldartl94q1xov9gla7cmcxelp88u.png" alt="Петер Шкрабел">
         <span class="num">ТВ</span>
         <h3>Петер Шкрабел</h3>
         <div class="role">Тренер вратарей</div>
-        <div class="stat">Продолжает работу в штабе</div>
       </div>
 
-      <!-- Тренер 6: Александр Соловьёв -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/e2d/220_440_1/g54xo20a626b443dqw9q680eses5691d.png" alt="Александр Соловьёв">
         <span class="num">АН</span>
         <h3>Александр Соловьёв</h3>
         <div class="role">Тренер-аналитик</div>
-        <div class="stat">Продлил контракт на сезон 2026/27</div>
       </div>
 
-      <!-- Тренер 7: Кирилл Гарифуллин -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/23e/220_440_1/136mjtmxdeqpr5wtu2rl5pdbzgm5jfe4.png" alt="Кирилл Гарифуллин">
         <span class="num">ОФП</span>
         <h3>Кирилл Гарифуллин</h3>
         <div class="role">Тренер по ОФП</div>
-        <div class="stat">Продолжает работу в штабе</div>
       </div>
 
-      <!-- Тренер 8: Михаил Бутуев -->
       <div class="card coach-card">
         <img class="coach-img" src="https://hctraktor.org/upload/resize_cache/iblock/d43/220_440_1/sgor68hodz4cjc5lxhrmgslgbnrzp8q3.png" alt="Михаил Бутуев">
         <span class="num">ОФП</span>
         <h3>Михаил Бутуев</h3>
         <div class="role">Тренер по ОФП</div>
-        <div class="stat">Продолжает работу в штабе</div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ТАБЛИЦА -->
+<!-- ТУРНИРНАЯ ТАБЛИЦА -->
 <section id="table">
   <div class="container">
     <h2 class="section-title">Турнирная <span>таблица</span></h2>
-    <p class="section-sub">Положение команд в сезоне 2026/27</p>
-    <table>
-      <thead>
-        <tr><th>#</th><th>Команда</th><th class="center">И</th><th class="center">В</th><th class="center">П</th><th class="center">О</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td>«Трактор» (Челябинск)</td><td class="center">20</td><td class="center win">14</td><td class="center lose">6</td><td class="center"><b>28</b></td></tr>
-        <tr><td>2</td><td>«Металлург» (Магнитогорск)</td><td class="center">20</td><td class="center win">13</td><td class="center lose">7</td><td class="center"><b>26</b></td></tr>
-        <tr><td>3</td><td>«Ак Барс» (Казань)</td><td class="center">20</td><td class="center win">12</td><td class="center lose">8</td><td class="center"><b>24</b></td></tr>
-        <tr><td>4</td><td>«Салават Юлаев» (Уфа)</td><td class="center">20</td><td class="center win">11</td><td class="center lose">9</td><td class="center"><b>22</b></td></tr>
-        <tr><td>5</td><td>«Автомобилист» (Екатеринбург)</td><td class="center">20</td><td class="center win">10</td><td class="center lose">10</td><td class="center"><b>20</b></td></tr>
-      </tbody>
-    </table>
+    <p class="section-sub">Положение команд в сезоне 2026/27 (по данным на декабрь)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Команда</th><th class="center">И</th><th class="center">В</th><th class="center">П</th><th class="center">О</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>«Металлург» (Магнитогорск)</td><td class="center">33</td><td class="center win">17</td><td class="center lose">7</td><td class="center"><b>48</b></td></tr>
+          <tr><td>2</td><td>«Нефтехимик» (Нижнекамск)</td><td class="center">35</td><td class="center win">15</td><td class="center lose">11</td><td class="center"><b>42</b></td></tr>
+          <tr><td>3</td><td>«Авангард» (Омск)</td><td class="center">31</td><td class="center win">10</td><td class="center lose">10</td><td class="center"><b>40</b></td></tr>
+          <tr><td>4</td><td>«Трактор» (Челябинск)</td><td class="center">34</td><td class="center win">12</td><td class="center lose">12</td><td class="center"><b>38</b></td></tr>
+          <tr><td>5</td><td>«Салават Юлаев» (Уфа)</td><td class="center">33</td><td class="center win">12</td><td class="center lose">13</td><td class="center"><b>37</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- НОВОСТИ ЛИГИ -->
+<section id="news">
+  <div class="container">
+    <h2 class="section-title">Новости <span>лиги</span></h2>
+    <p class="section-sub">Последние события вокруг «Трактора» и КХЛ</p>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-date">5 декабря 2026</div>
+        <h3>«Трактор» всухую обыграл «Металлург» в дерби</h3>
+        <p>Челябинцы уверенно победили в Магнитогорске со счётом 3:0. Дублем отметился Натан Легаре, ещё одну шайбу забросил Виталий Кравцов. Голкипер Хенрик Хаукеланд оформил «сухарь».</p>
+      </div>
+      <div class="news-card">
+        <div class="news-date">5 декабря 2026</div>
+        <h3>Скотт Гордон: «Это один из наших лучших матчей»</h3>
+        <p>Главный тренер «Трактора» высоко оценил игру команды в победном матче с «Металлургом», отметив целостность игры на протяжении всех 60 минут.</p>
+      </div>
+      <div class="news-card">
+        <div class="news-date">4 декабря 2026</div>
+        <h3>Виталий Кравцов вернулся после травмы</h3>
+        <p>Нападающий провёл третью игру после восстановления и забросил первую шайбу в сезоне. Гордон отметил, что не ожидал от Кравцова столь уверенной игры сразу после возвращения.</p>
+      </div>
+      <div class="news-card">
+        <div class="news-date">3 декабря 2026</div>
+        <h3>«Автомобилист» прервал серию поражений в игре с «Трактором»</h3>
+        <p>Екатеринбургский клуб выиграл дома со счётом 2:1. Единственную шайбу «Трактора» забросил Натан Легаре.</p>
+      </div>
+      <div class="news-card">
+        <div class="news-date">27 декабря 2025</div>
+        <h3>Клубу исполнилось 78 лет</h3>
+        <p>Челябинский «Трактор» отметил 78-летие со дня основания. Команда прошла путь от заводской дружины до одного из сильнейших клубов КХЛ.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -357,12 +679,16 @@
 <section id="trophies">
   <div class="container">
     <h2 class="section-title">Достижения <span>клуба</span></h2>
-    <p class="section-sub">Главные вехи истории</p>
+    <p class="section-sub">Главные вехи истории «Трактора»</p>
     <div class="trophy-grid">
-      <div class="trophy"><b>Финал Кубка Гагарина</b><span>2013 год — серебро КХЛ</span></div>
-      <div class="trophy"><b>Чемпион России</b><span>Высшие награды отечественного хоккея</span></div>
-      <div class="trophy"><b>Кубок Континента</b><span>Победа в регулярном чемпионате</span></div>
-      <div class="trophy"><b>Воспитанники-олимпийцы</b><span>Игроки сборной России</span></div>
+      <div class="trophy"><b>Серебро КХЛ (финал Кубка Гагарина)</b><span>2013, 2025</span></div>
+      <div class="trophy"><b>Бронза чемпионата КХЛ</b><span>2012, 2018, 2022, 2024</span></div>
+      <div class="trophy"><b>Обладатель Кубка Континента</b><span>2011/2012</span></div>
+      <div class="trophy"><b>Обладатель Кубка Восточной конференции</b><span>2013</span></div>
+      <div class="trophy"><b>Победитель Высшей лиги России</b><span>2006</span></div>
+      <div class="trophy"><b>Бронза чемпионата СССР</b><span>1977</span></div>
+      <div class="trophy"><b>Финалист Кубка СССР</b><span>1973</span></div>
+      <div class="trophy"><b>Финалист Кубка Шпенглера</b><span>1973</span></div>
     </div>
   </div>
 </section>
